@@ -1,0 +1,25 @@
+# The CI gate: every PR runs the fitness functions, so a change that makes the documentation
+# false fails here, at the PR that caused it.
+name: living-docs
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  fitness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: make test
+      - run: make check
+      # In your project the code lives in other repositories: check them out next to this
+      # one (actions/checkout with `repository:` and `path:`) and set LIVINGDOC_REPOS_DIR.
+      - run: make drift

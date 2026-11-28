@@ -1,0 +1,28 @@
+# The weekly ritual: one report of everything that needs a person, read by the page owners.
+name: living-docs-weekly
+
+on:
+  schedule:
+    - cron: "0 8 * * 1"   # Mondays, 08:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Weekly report
+        run: |
+          set +e
+          make --no-print-directory weekly > weekly.md
+          status=$?
+          cat weekly.md >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+      # To open the report as an issue instead, grant `issues: write` and run
+      # `gh issue create --title "Living docs: week of $(date +%F)" --body-file weekly.md`.

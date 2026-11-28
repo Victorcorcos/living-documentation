@@ -1,0 +1,9 @@
+{
+  "about": "The code repositories this documentation describes. FF-CODE checks find each one at its `path` (relative to this repository), else at $LIVINGDOC_REPOS_DIR/<name>, else as a sibling checkout <any ancestor>/<name>. In your project, delete `path` and clone the code next to this repository. This repository itself is `living-documentation` in ADR `affects` entries.",
+  "repositories": {
+    "acme-shop": {
+      "path": "example-code/acme-shop",
+      "responsibility": "Acme Shop checkout and shipping: captures payments, writes the outbox, creates carrier shipments and maps tracking statuses (fictional, for the tutorial)."
+    }
+  }
+}

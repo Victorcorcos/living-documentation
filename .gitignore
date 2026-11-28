@@ -1,0 +1,8 @@
+# Drafts and notes that are not shared knowledge yet
+local/
+# Python
+__pycache__/
+*.pyc
+# Credentials never belong in Git (FF-DOC-07)
+.env
+.env.*
