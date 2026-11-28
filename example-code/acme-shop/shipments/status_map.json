@@ -1,0 +1,8 @@
+{
+  "created": "processing",
+  "picked_up": "shipped",
+  "in_transit": "shipped",
+  "delivered": "delivered",
+  "returned": "returned",
+  "on_hold": "processing"
+}
