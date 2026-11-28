@@ -15,6 +15,9 @@ software team or software house.
 > documentation of a small fictional project, *Acme Shop*. Its fitness functions really run:
 > `make check` proves the pages agree with each other, `make drift` proves they agree with the
 > code. Break something on purpose and watch the build catch it ([try it](#try-it-break-it-on-purpose-)).
+>
+> **Want your own?** Click **Use this template** at the top of this page
+> ([how it works](#start-from-the-template)).
 
 <!-- Contents -->
 <table>
@@ -773,8 +776,28 @@ Then break one thing at a time, run the command, read the failure, and undo it (
 
 # Use it in your project 🚀
 
-1. **Copy the structure**: use this repository as a template, or copy the files into a `docs/`
-   folder of your code repository.
+### Start from the template
+
+This repository is a **GitHub template**: you can get your own copy with one click.
+
+1. At the top of [this repository's page](https://github.com/victorcorcos/living-documentation),
+   click the green **Use this template** button, then **Create a new repository**.
+2. Choose who owns it and give it a name, for example `acme-docs`, then click **Create repository**.
+3. GitHub creates a brand-new repository with all of these files. It starts with a clean history
+   and no link back to this one: it is yours.
+4. Clone it and run `make check`. It passes from the first minute, because the example comes along.
+
+> [!TIP]
+> **Template or fork?** Use the template to start your own documentation. Fork this repository
+> only to propose an improvement to the tutorial itself.
+
+Prefer to keep the documentation inside your code repository? Copy these files into a `docs/`
+folder instead ([its own repository, or a `docs/` folder?](#the-repository-structure-)).
+
+### Make it yours
+
+1. **Rewrite README.md** as your project's front door: what the system is, a "start here" table
+   ("I want to… → read…") and how the documentation stays alive. Link back here for the tutorial.
 2. **Replace the example**: delete `example-code/`, the Acme pages' content and the example
    checks you do not need (`FF-CON` and `FF-CODE` are examples to adapt to your own contract and code).
 3. **Point at your code**: list your repositories in [fitness/repos.json](fitness/repos.json),
@@ -785,7 +808,9 @@ Then break one thing at a time, run the command, read the failure, and undo it (
 6. **Adapt AGENTS.md** to your sources of truth.
 7. **Turn on the gate**: keep [the CI workflow](.github/workflows/living-docs.yml), run `make hooks`,
    and protect `main` so `make check` must pass.
-8. **Start recording**: today's open questions, the last month's decisions, and ADR-0001.
+8. **Choose your license**: the copied [LICENSE](LICENSE) is this tutorial's (MIT). Keep it, or
+   replace it with your organization's.
+9. **Start recording**: today's open questions, the last month's decisions, and ADR-0001.
 
 
 # FAQ ❓
