@@ -3,6 +3,7 @@ a check that never fails proves nothing."""
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -21,6 +22,29 @@ class MarkdownTest(unittest.TestCase):
 
     def test_repeated_headings_get_numbered_anchors(self):
         self.assertEqual(common.anchors('## Example\n## Example\n'), {'example', 'example-1'})
+
+    def test_github_slugs_keep_emoji_variation_selectors_and_joiners(self):
+        # These IDs were verified against the README rendered by GitHub.
+        for heading, expected in [
+            ('Anti-patterns ⚠️', 'anti-patterns-\ufe0f'),
+            ('The repository structure 🗂️', 'the-repository-structure-\ufe0f'),
+            ('How to create one, step by step 🛠️', 'how-to-create-one-step-by-step-\ufe0f'),
+            ('Didactic Example 👨‍💻', 'didactic-example-\u200d'),
+        ]:
+            with self.subTest(heading=heading):
+                self.assertEqual(common.github_slug(heading), expected)
+
+    def test_links_require_the_github_anchor_including_invisible_characters(self):
+        text = ('# Anti-patterns ⚠️\n'
+                '[broken](#anti-patterns-)\n'
+                '[encoded](#anti-patterns-%EF%B8%8F)\n'
+                '<a href="#anti-patterns-️">literal</a>\n')
+        with patch.object(common, 'tracked_files', return_value=['README.md']), \
+                patch.object(common, 'markdown_files', return_value=['README.md']), \
+                patch.object(checks_docs, 'read', return_value=text):
+            result = report.Report()
+            checks_docs.links_resolve(result)
+        self.assertEqual([f.key for f in result.findings], ['FF-DOC-01:README.md:#anti-patterns-'])
 
     def test_links_ignore_code(self):
         text = 'See [a](a.md) and `[b](b.md)`.\n```\n[c](c.md)\n```\n<a href="d.md">d</a>'

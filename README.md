@@ -35,12 +35,12 @@ software team or software house.
           <li><a href="#why-it-matters-even-more-in-the-ai-era-">Why it matters even more in the AI era</a></li>
           <li><a href="#the-cure-">The cure</a></li>
           <li><a href="#the-building-blocks-">The building blocks</a></li>
-          <li><a href="#the-repository-structure-">The repository structure</a></li>
+          <li><a href="#the-repository-structure-%EF%B8%8F">The repository structure</a></li>
           <li><a href="#the-example-project-">The example project</a></li>
-          <li><a href="#how-to-create-one-step-by-step-">How to create one, step by step</a></li>
+          <li><a href="#how-to-create-one-step-by-step-%EF%B8%8F">How to create one, step by step</a></li>
           <li><a href="#how-to-maintain-it-">How to maintain it</a></li>
           <li><a href="#working-with-ai-agents-">Working with AI agents</a></li>
-          <li><a href="#anti-patterns-">Anti-patterns</a></li>
+          <li><a href="#anti-patterns-%EF%B8%8F">Anti-patterns</a></li>
           <li><a href="#try-it-break-it-on-purpose-">Try it: break it on purpose</a></li>
           <li><a href="#use-it-in-your-project-">Use it in your project</a></li>
           <li><a href="#faq-">FAQ</a></li>
@@ -123,7 +123,7 @@ Living Documentation is not one invention. It is where several well-established 
 | 2011 | Architecture Decision Records | Michael Nygard | [ADRs](#5-architecture-decision-records) |
 | 2017 | Docs like code | Anne Gentle | Git, pull requests and CI for documentation |
 | 2017 | Architectural fitness functions | Neal Ford, Rebecca Parsons, Patrick Kua (2nd ed. with Pramod Sadalage) | [Fitness functions](#6-fitness-functions) |
-| 2017+ | Diátaxis: tutorials, how-to guides, reference, explanation | Daniele Procida | [Who each page is for](#the-repository-structure-) |
+| 2017+ | Diátaxis: tutorials, how-to guides, reference, explanation | Daniele Procida | [Who each page is for](#the-repository-structure-%EF%B8%8F) |
 | 2019 | *Living Documentation: Continuous Knowledge Sharing by Design* | Cyrille Martraire | [The four principles](#the-four-principles) and the method |
 | 2025 | `AGENTS.md`, an open format for instructions to AI coding agents | Created by OpenAI and others; now stewarded by the Agentic AI Foundation (Linux Foundation) | [Working with AI agents](#working-with-ai-agents-) |
 
@@ -830,7 +830,7 @@ This repository is a **GitHub template**: you can get your own copy with one cli
 > only to propose an improvement to the tutorial itself.
 
 Prefer to keep the documentation inside your code repository? Copy these files into a `docs/`
-folder instead ([its own repository, or a `docs/` folder?](#the-repository-structure-)).
+folder instead ([its own repository, or a `docs/` folder?](#the-repository-structure-%EF%B8%8F)).
 
 ### Make it yours
 

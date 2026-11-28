@@ -8,6 +8,7 @@ import json
 import os
 import re
 import subprocess
+import unicodedata
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path, PurePosixPath
@@ -95,9 +96,12 @@ def rendered_heading(text: str) -> str:
 
 
 def github_slug(heading: str) -> str:
-    """The anchor GitHub gives a heading: lowercase, punctuation and emoji dropped."""
+    """GitHub drops punctuation and emoji, but keeps Unicode marks and joiners."""
     slug = rendered_heading(heading).strip().lower()
-    slug = re.sub(r'[^\w\- ]', '', slug)
+    slug = ''.join(char for char in slug
+                   if re.match(r'[\w\- ]', char)
+                   or unicodedata.category(char).startswith('M')
+                   or char in '\u200c\u200d')
     return slug.replace(' ', '-')
 
 
