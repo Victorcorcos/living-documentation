@@ -66,32 +66,33 @@ true) plus **habits** (owners, review dates, short rituals).
 
 ## The four principles
 
-Cyrille Martraire built the method on four principles. Documentation is *living* when it is all
-four at once:
+Cyrille Martraire built the method on four principles. Documentation is *living* when it is
+insightful, collaborative, reliable and low effort, all four at once:
 
 <table>
   <tr>
+    <td align="center" width="25%">💡<br><b>Insightful</b><br>Shows what matters, including what is still uncertain.</td>
+    <td align="center" width="25%">👥<br><b>Collaborative</b><br>Born from conversations, kept by everyone.</td>
     <td align="center" width="25%">✅<br><b>Reliable</b><br>Correct, and in sync with the code.</td>
     <td align="center" width="25%">⚡<br><b>Low effort</b><br>Little manual work to stay current.</td>
-    <td align="center" width="25%">👥<br><b>Collaborative</b><br>Born from conversations, kept by everyone.</td>
-    <td align="center" width="25%">💡<br><b>Insightful</b><br>Shows what matters, including what is still uncertain.</td>
   </tr>
 </table>
 
 > [!NOTE]
 > A living documentation "revolves around 4 principles that we'll keep in mind at all times":
 >
+> - **Insightful**: "By drawing attention to each aspect of the work, it offers opportunities for
+>   feedback and encourages deeper thinking. It helps reflect over the on-going work and guides
+>   towards better decisions".
+> - **Collaborative**: "it promotes conversations and knowledge sharing between everyone involved."
 > - **Reliable** "by making sure all documentation is accurate and in sync with the software being
 >   delivered, at any point in time."
 > - **Low-Effort** "by minimizing the amount of work to be done on documentation even in case of
 >   changes, deletions or additions. It only requires a minimal additional effort, and only once."
-> - **Collaborative**: "it promotes conversations and knowledge sharing between everyone involved."
-> - **Insightful**: "By drawing attention to each aspect of the work, it offers opportunities for
->   feedback and encourages deeper thinking. It helps reflect over the on-going work and guides
->   towards better decisions".
 >
 > — Cyrille Martraire, *Living Documentation*, section "Core Principles of Living Documentation":
-> chapter 1, "Rethinking Documentation", of the 2019 Addison-Wesley edition. Quoted from the book's
+> chapter 1, "Rethinking Documentation", of the 2019 Addison-Wesley edition, which lists them in
+> another order. Quoted from the book's
 > [public manuscript](https://github.com/cyriux/livingdocumentation-thebook/blob/master/manuscript/Introduction/DocumentationReboot.txt),
 > first published on [Leanpub](https://leanpub.com/livingdocumentation).
 
@@ -99,10 +100,10 @@ Each principle comes with the means to achieve it. This repository applies every
 
 | Principle | How Martraire says to achieve it | How this repository applies it |
 | --- | --- | --- |
+| 💡 **Insightful** | Deliberate design; learning embedded in the work; feedback when reality differs from what was expected | [ADRs](#5-architecture-decision-records) that make each decision deliberate; [knowledge states](#3-knowledge-states) and open questions that expose uncertainty; failing checks that show the gap |
+| 👥 **Collaborative** | Conversations over documentation; keeping only the knowledge that lasts; accessible knowledge; collective ownership | Answers recorded within a day in the [decision log](#4-the-decision-log); [questions](QUESTIONS.md) with owners; issue forms for people without Git; [owners and rituals](#10-owners-review-dates-and-rituals) |
 | ✅ **Reliable** | A *single source of truth*, where "each element of knowledge is declared in exactly one single place"; or a *reconciliation mechanism* that fails when two places disagree | [One home per fact](#1-one-home-per-fact); [fitness functions](#6-fitness-functions) that compare the pages with the contract and the code; [known drift](#7-known-drift) |
 | ⚡ **Low effort** | Simplicity; standards over custom solutions; knowledge that rarely changes; knowledge that survives refactoring | [Generated pages](#9-generated-pages); standard formats (Markdown, MADR, OpenAPI, `AGENTS.md`); checks with nothing to install; links and IDs instead of copies |
-| 👥 **Collaborative** | Conversations over documentation; keeping only the knowledge that lasts; accessible knowledge; collective ownership | Answers recorded within a day in the [decision log](#4-the-decision-log); [questions](QUESTIONS.md) with owners; issue forms for people without Git; [owners and rituals](#10-owners-review-dates-and-rituals) |
-| 💡 **Insightful** | Deliberate design; learning embedded in the work; feedback when reality differs from what was expected | [ADRs](#5-architecture-decision-records) that make each decision deliberate; [knowledge states](#3-knowledge-states) and open questions that expose uncertainty; failing checks that show the gap |
 
 
 # Where did it come from? 📘
