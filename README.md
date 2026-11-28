@@ -19,6 +19,9 @@ software team or software house.
 > documentation of a small fictional project, *Acme Shop*. Its fitness functions really run:
 > `make check` proves the pages agree with each other, `make drift` proves they agree with the
 > code. Break something on purpose and watch the build catch it ([try it](#try-it-break-it-on-purpose-)).
+>
+> **Want your own?** Click **Use this template** at the top of this page
+> ([how it works](#start-from-the-template)).
 
 <!-- Contents -->
 <table>
@@ -26,7 +29,7 @@ software team or software house.
     <details open>
       <summary>Contents</summary>
         <ol>
-          <li><a href="#what-is-living-documentation-">What is Living Documentation?</a></li>
+          <li><a href="#what-is-living-documentation-">What is Living Documentation?</a> and <a href="#the-four-principles">its four principles</a></li>
           <li><a href="#where-did-it-come-from-">Where did it come from?</a></li>
           <li><a href="#signs-that-your-documentation-is-dying-">Signs that your documentation is dying</a></li>
           <li><a href="#why-it-matters-even-more-in-the-ai-era-">Why it matters even more in the AI era</a></li>
@@ -42,6 +45,7 @@ software team or software house.
           <li><a href="#use-it-in-your-project-">Use it in your project</a></li>
           <li><a href="#faq-">FAQ</a></li>
           <li><a href="#references-">References</a></li>
+          <li><a href="#license-">License</a></li>
         </ol>
     </details>
   </td></tr>
@@ -52,14 +56,7 @@ software team or software house.
 
 It is documentation that **evolves at the same pace as the system it describes**, because it
 is checked against that system, generated from it where possible, and written by everyone who
-learns something about it. Cyrille Martraire defines it by four principles:
-
-| Principle | Means | So that it is… |
-| --- | --- | --- |
-| ✅ **Reliable** | It is accurate and in sync with the software, at all times | Trusted, by people and by agents |
-| ✅ **Low effort** | Little work to write and to keep current, even when things change | Actually maintained |
-| ✅ **Collaborative** | It comes from conversations and is shared by the whole team | Not one person's burden, nor one person's knowledge |
-| ✅ **Insightful** | It explains *why*, not only *what* | Useful for the next decision |
+learns something about it.
 
 In practice, a living documentation repository is **docs as code** (plain text, in Git, reviewed
 in pull requests) plus **fitness functions** (checks that fail the build when a page stops being
@@ -70,6 +67,47 @@ true) plus **habits** (owners, review dates, short rituals).
 > various states of disrepair."
 >
 > — Google, *Documentation Best Practices*
+
+## The four principles
+
+Cyrille Martraire built the method on four principles. Documentation is *living* when it is
+insightful, collaborative, reliable and low effort, all four at once:
+
+<table>
+  <tr>
+    <td align="center" width="25%">💡<br><b>Insightful</b><br>Shows what matters, including what is still uncertain.</td>
+    <td align="center" width="25%">👥<br><b>Collaborative</b><br>Born from conversations, kept by everyone.</td>
+    <td align="center" width="25%">✅<br><b>Reliable</b><br>Correct, and in sync with the code.</td>
+    <td align="center" width="25%">⚡<br><b>Low effort</b><br>Little manual work to stay current.</td>
+  </tr>
+</table>
+
+> [!NOTE]
+> A living documentation "revolves around 4 principles that we'll keep in mind at all times":
+>
+> - **Insightful**: "By drawing attention to each aspect of the work, it offers opportunities for
+>   feedback and encourages deeper thinking. It helps reflect over the on-going work and guides
+>   towards better decisions".
+> - **Collaborative**: "it promotes conversations and knowledge sharing between everyone involved."
+> - **Reliable** "by making sure all documentation is accurate and in sync with the software being
+>   delivered, at any point in time."
+> - **Low-Effort** "by minimizing the amount of work to be done on documentation even in case of
+>   changes, deletions or additions. It only requires a minimal additional effort, and only once."
+>
+> — Cyrille Martraire, *Living Documentation*, section "Core Principles of Living Documentation":
+> chapter 1, "Rethinking Documentation", of the 2019 Addison-Wesley edition, which lists them in
+> another order. Quoted from the book's
+> [public manuscript](https://github.com/cyriux/livingdocumentation-thebook/blob/master/manuscript/Introduction/DocumentationReboot.txt),
+> first published on [Leanpub](https://leanpub.com/livingdocumentation).
+
+Each principle comes with the means to achieve it. This repository applies every one:
+
+| Principle | How Martraire says to achieve it | How this repository applies it |
+| --- | --- | --- |
+| 💡 **Insightful** | Deliberate design; learning embedded in the work; feedback when reality differs from what was expected | [ADRs](#5-architecture-decision-records) that make each decision deliberate; [knowledge states](#3-knowledge-states) and open questions that expose uncertainty; failing checks that show the gap |
+| 👥 **Collaborative** | Conversations over documentation; keeping only the knowledge that lasts; accessible knowledge; collective ownership | Answers recorded within a day in the [decision log](#4-the-decision-log); [questions](QUESTIONS.md) with owners; issue forms for people without Git; [owners and rituals](#10-owners-review-dates-and-rituals) |
+| ✅ **Reliable** | A *single source of truth*, where "each element of knowledge is declared in exactly one single place"; or a *reconciliation mechanism* that fails when two places disagree | [One home per fact](#1-one-home-per-fact); [fitness functions](#6-fitness-functions) that compare the pages with the contract and the code; [known drift](#7-known-drift) |
+| ⚡ **Low effort** | Simplicity; standards over custom solutions; knowledge that rarely changes; knowledge that survives refactoring | [Generated pages](#9-generated-pages); standard formats (Markdown, MADR, OpenAPI, `AGENTS.md`); checks with nothing to install; links and IDs instead of copies |
 
 
 # Where did it come from? 📘
@@ -86,7 +124,7 @@ Living Documentation is not one invention. It is where several well-established 
 | 2017 | Docs like code | Anne Gentle | Git, pull requests and CI for documentation |
 | 2017 | Architectural fitness functions | Neal Ford, Rebecca Parsons, Patrick Kua (2nd ed. with Pramod Sadalage) | [Fitness functions](#6-fitness-functions) |
 | 2017+ | Diátaxis: tutorials, how-to guides, reference, explanation | Daniele Procida | [Who each page is for](#the-repository-structure-) |
-| 2019 | *Living Documentation: Continuous Knowledge Sharing by Design* | Cyrille Martraire | The four principles and the method |
+| 2019 | *Living Documentation: Continuous Knowledge Sharing by Design* | Cyrille Martraire | [The four principles](#the-four-principles) and the method |
 | 2025 | `AGENTS.md`, an open format for instructions to AI coding agents | Created by OpenAI and others; now stewarded by the Agentic AI Foundation (Linux Foundation) | [Working with AI agents](#working-with-ai-agents-) |
 
 
@@ -776,8 +814,28 @@ Then break one thing at a time, run the command, read the failure, and undo it (
 
 # Use it in your project 🚀
 
-1. **Copy the structure**: use this repository as a template, or copy the files into a `docs/`
-   folder of your code repository.
+### Start from the template
+
+This repository is a **GitHub template**: you can get your own copy with one click.
+
+1. At the top of [this repository's page](https://github.com/victorcorcos/living-documentation),
+   click the green **Use this template** button, then **Create a new repository**.
+2. Choose who owns it and give it a name, for example `acme-docs`, then click **Create repository**.
+3. GitHub creates a brand-new repository with all of these files. It starts with a clean history
+   and no link back to this one: it is yours.
+4. Clone it and run `make check`. It passes from the first minute, because the example comes along.
+
+> [!TIP]
+> **Template or fork?** Use the template to start your own documentation. Fork this repository
+> only to propose an improvement to the tutorial itself.
+
+Prefer to keep the documentation inside your code repository? Copy these files into a `docs/`
+folder instead ([its own repository, or a `docs/` folder?](#the-repository-structure-)).
+
+### Make it yours
+
+1. **Rewrite README.md** as your project's front door: what the system is, a "start here" table
+   ("I want to… → read…") and how the documentation stays alive. Link back here for the tutorial.
 2. **Replace the example**: delete `example-code/`, the Acme pages' content and the example
    checks you do not need (`FF-CON` and `FF-CODE` are examples to adapt to your own contract and code).
 3. **Point at your code**: list your repositories in [fitness/repos.json](fitness/repos.json),
@@ -788,7 +846,9 @@ Then break one thing at a time, run the command, read the failure, and undo it (
 6. **Adapt AGENTS.md** to your sources of truth.
 7. **Turn on the gate**: keep [the CI workflow](.github/workflows/living-docs.yml), run `make hooks`,
    and protect `main` so `make check` must pass.
-8. **Start recording**: today's open questions, the last month's decisions, and ADR-0001.
+8. **Choose your license**: the copied [LICENSE](LICENSE) is this tutorial's (MIT). Keep it, or
+   replace it with your organization's.
+9. **Start recording**: today's open questions, the last month's decisions, and ADR-0001.
 
 
 # FAQ ❓
@@ -826,7 +886,7 @@ is built from.
 
 # References 📚
 
-1. Cyrille Martraire, [*Living Documentation: Continuous Knowledge Sharing by Design*](https://www.oreilly.com/library/view/living-documentation-continuous/9780134689418/) (Addison-Wesley, 2019).
+1. Cyrille Martraire, [*Living Documentation: Continuous Knowledge Sharing by Design*](https://www.oreilly.com/library/view/living-documentation-continuous/9780134689418/) (Addison-Wesley, 2019), and its [public manuscript](https://github.com/cyriux/livingdocumentation-thebook).
 2. Gojko Adzic, [*Specification by Example*](https://www.manning.com/books/specification-by-example) (Manning, 2011).
 3. Michael Nygard, [Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) (2011).
 4. [adr.github.io](https://adr.github.io/) and [MADR](https://adr.github.io/madr/).
@@ -841,6 +901,11 @@ is built from.
 13. Martin Fowler, [Who Needs an Architect?](https://martinfowler.com/ieeeSoftware/whoNeedsArchitect.pdf) (IEEE Software, 2003).
 14. Chris Richardson, [Transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html).
 15. Donald Knuth, *Literate Programming* (The Computer Journal, 1984).
+
+
+# License 📄
+
+[MIT](LICENSE): use it, copy it and adapt it for any project, keeping the copyright notice.
 
 
 # Contact 📞
