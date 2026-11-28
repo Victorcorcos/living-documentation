@@ -38,6 +38,7 @@ software team or software house.
           <li><a href="#use-it-in-your-project-">Use it in your project</a></li>
           <li><a href="#faq-">FAQ</a></li>
           <li><a href="#references-">References</a></li>
+          <li><a href="#license-">License</a></li>
         </ol>
     </details>
   </td></tr>
@@ -837,6 +838,11 @@ is built from.
 13. Martin Fowler, [Who Needs an Architect?](https://martinfowler.com/ieeeSoftware/whoNeedsArchitect.pdf) (IEEE Software, 2003).
 14. Chris Richardson, [Transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html).
 15. Donald Knuth, *Literate Programming* (The Computer Journal, 1984).
+
+
+# License 📄
+
+[MIT](LICENSE): use it, copy it and adapt it for any project, keeping the copyright notice.
 
 
 # Contact 📞
