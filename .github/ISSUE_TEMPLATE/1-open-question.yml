@@ -1,0 +1,29 @@
+name: Open question
+description: Something nobody knows yet, that blocks a rule, a feature or a decision.
+title: "Q: "
+labels: ["question"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: One precise question, answerable by one person.
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: Owner
+      description: Who will get the answer. A question nobody owns is never answered.
+    validations:
+      required: true
+  - type: input
+    id: blocks
+    attributes:
+      label: Blocks
+      description: The requirement, feature, ADR or drift that waits for the answer (R-…, ADR-…, DRIFT-…).
+  - type: textarea
+    id: known
+    attributes:
+      label: What we know so far
+      description: With knowledge states (Observed, Implemented, Proposed) and links to evidence.

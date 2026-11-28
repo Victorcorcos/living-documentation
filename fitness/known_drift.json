@@ -1,0 +1,13 @@
+{
+  "about": "Disagreements a fitness function observes and the team has accepted for now. Each entry names the finding it silences (`key`, as the check prints it) and the question that ends it. When the check no longer observes it, the build fails until the entry is removed.",
+  "entries": [
+    {
+      "id": "DRIFT-001",
+      "check": "FF-CODE-01",
+      "key": "FF-CODE-01:on_hold",
+      "summary": "acme-shop maps carrier status `on_hold`, observed once in the sandbox but absent from the contract",
+      "question": "Q-002",
+      "since": "2026-03-12"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Parcel API",
+    "version": "1.4.0",
+    "description": "Fictional carrier API used by the living-documentation tutorial."
+  },
+  "servers": [
+    { "url": "https://parcel-api.example.com/v1" }
+  ],
+  "paths": {
+    "/shipments": {
+      "post": {
+        "summary": "Create a shipment",
+        "description": "Idempotent per Idempotency-Key: a repeated key returns the existing shipment with 200 instead of 201.",
+        "parameters": [
+          { "name": "Idempotency-Key", "in": "header", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CreateShipment" } } }
+        },
+        "responses": {
+          "200": { "description": "The shipment already created with this key" },
+          "201": { "description": "Created", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Shipment" } } } },
+          "422": { "description": "Invalid address or parcels" }
+        }
+      }
+    },
+    "/shipments/{shipmentId}": {
+      "get": {
+        "summary": "Read a shipment",
+        "parameters": [ { "$ref": "#/components/parameters/ShipmentId" } ],
+        "responses": {
+          "200": { "description": "The shipment", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Shipment" } } } },
+          "404": { "description": "Unknown shipment" }
+        }
+      }
+    },
+    "/shipments/{shipmentId}/cancel": {
+      "post": {
+        "summary": "Cancel a shipment before pickup",
+        "parameters": [ { "$ref": "#/components/parameters/ShipmentId" } ],
+        "responses": {
+          "200": { "description": "Cancelled" },
+          "409": { "description": "Already picked up" }
+        }
+      }
+    },
+    "/shipments/{shipmentId}/tracking": {
+      "get": {
+        "summary": "Read the tracking history",
+        "parameters": [ { "$ref": "#/components/parameters/ShipmentId" } ],
+        "responses": {
+          "200": {
+            "description": "Tracking events, newest first",
+            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/TrackingEvent" } } } }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "ShipmentId": { "name": "shipmentId", "in": "path", "required": true, "schema": { "type": "string" } }
+    },
+    "schemas": {
+      "CreateShipment": {
+        "type": "object",
+        "required": ["orderId", "address", "parcels"],
+        "properties": {
+          "orderId": { "type": "string" },
+          "address": { "type": "object" },
+          "parcels": { "type": "array", "items": { "type": "object" } }
+        }
+      },
+      "Shipment": {
+        "type": "object",
+        "properties": {
+          "shipmentId": { "type": "string" },
+          "orderId": { "type": "string" },
+          "status": { "$ref": "#/components/schemas/TrackingStatus" }
+        }
+      },
+      "TrackingEvent": {
+        "type": "object",
+        "properties": {
+          "status": { "$ref": "#/components/schemas/TrackingStatus" },
+          "at": { "type": "string", "format": "date-time" }
+        }
+      },
+      "TrackingStatus": {
+        "type": "string",
+        "enum": ["created", "picked_up", "in_transit", "delivered", "returned"]
+      }
+    }
+  }
+}

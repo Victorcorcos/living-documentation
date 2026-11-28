@@ -1,0 +1,24 @@
+name: Report drift
+description: The documentation and the system disagree.
+title: "Drift: "
+labels: ["drift"]
+body:
+  - type: textarea
+    id: observed
+    attributes:
+      label: What disagrees
+      description: The page and the statement, and what the code, the contract or a run shows instead.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Environment and revision
+      description: Where you saw it, with the code revision or the date.
+    validations:
+      required: true
+  - type: input
+    id: check
+    attributes:
+      label: Fitness function
+      description: The FF-… that reports it, if any.
