@@ -1,8 +1,12 @@
 # Living Documentation 🌱
 
+<div align="center">
+  <img src="https://i.imgur.com/rXNNAfM.gif" alt="LivingDocumentation" width="50%" />
+</div>
+
 <p align="center">
-  <b>Documentation that stays true, because the build checks it.</b><br>
-  A tutorial, and a working template, for teams that build software with people and AI agents.
+  <b>Documentation that evolve hard and stay true.</b><br>
+  AI ready Software Evolution for teams that build software with care.
 </p>
 
 A didactic repository about **Living Documentation**: why documentation dies, what keeps it
