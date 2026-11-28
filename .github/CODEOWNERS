@@ -1,0 +1,3 @@
+# Every page has an owner in its front matter; CODEOWNERS makes GitHub ask them to review.
+# Replace with your team, for example `* @your-org/docs-owners`.
+* @Victorcorcos

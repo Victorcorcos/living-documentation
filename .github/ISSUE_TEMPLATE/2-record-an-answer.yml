@@ -1,0 +1,36 @@
+name: Record an answer
+description: An answer or decision from a conversation, to become a DEC-… entry.
+title: "DEC: "
+labels: ["decision"]
+body:
+  - type: input
+    id: responder
+    attributes:
+      label: Responder
+      description: Who answered (name and role). They need no Git account.
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: Date and channel
+      description: For example "2026-02-10, email" or "2026-02-18, shipping review meeting".
+    validations:
+      required: true
+  - type: textarea
+    id: answer
+    attributes:
+      label: The answer, in their words
+      description: Quote it. Put your reading of it below, marked as yours. Remove credentials and personal data.
+    validations:
+      required: true
+  - type: input
+    id: answers
+    attributes:
+      label: Question it answers
+      description: The Q-… it closes, if any.
+  - type: textarea
+    id: scope
+    attributes:
+      label: Boundary
+      description: Where it applies (environment, product, period) and what it does not settle.
