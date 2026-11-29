@@ -6,3 +6,7 @@ __pycache__/
 # Credentials never belong in Git (FF-DOC-07)
 .env
 .env.*
+# Claude Code: share the agent gate, keep everything else under .claude/ personal
+!.claude/
+.claude/*
+!.claude/hooks/

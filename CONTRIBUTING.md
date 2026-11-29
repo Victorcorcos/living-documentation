@@ -141,6 +141,6 @@ Short, recurring habits keep the documentation alive. Skip them and it slowly di
 ```sh
 make check   # the pages and the contract (offline)
 make drift   # the pages against the code
-make test    # the fitness functions' own tests
+make test    # the fitness functions' and the agent gate's own tests
 make hooks   # run `make check` before every commit
 ```

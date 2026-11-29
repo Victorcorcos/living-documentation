@@ -59,7 +59,7 @@ audit and keep it consistent, and a person merges every change.
 make check   # must pass before a PR: links, metadata, IDs, glossary, ADRs, contract
 make drift   # the pages and ADRs against the code
 make status  # after changing front matter, questions, ADRs or known drift
-make test    # after changing fitness/livingdoc
+make test    # after changing fitness/livingdoc or .claude/hooks
 ```
 
 Also run `git diff --check`, and re-read changed examples for consistency with the pages they

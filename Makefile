@@ -28,8 +28,9 @@ weekly:         ## the weekly report: everything that needs a person
 adrs-for:       ## the decisions that govern WHERE=<repository:path | path | ClassName>
 	@$(LIVINGDOC) adrs-for "$(WHERE)"
 
-test:           ## the fitness functions' own tests
+test:           ## the fitness functions' and the agent gate's own tests
 	@python3 -m unittest discover -s fitness/livingdoc/tests -t fitness/livingdoc
+	@python3 -m unittest discover -s .claude/hooks -p 'test_*.py'
 
 hooks:          ## run `make check` before every commit
 	@git config core.hooksPath .githooks && echo 'pre-commit hook installed (.githooks/pre-commit)'
