@@ -69,6 +69,7 @@ All fictional, like the rest of the example.
 | Evolutionary architecture | Architecture that changes incrementally under guidance: fitness functions fail the build when the system drifts from its decisions. | [Fitness functions and ADRs](fitness/README.md#fitness-functions-and-adrs) |
 | Ritual | A recurring, short habit that keeps the documentation alive, such as the weekly triage. | [Rituals](CONTRIBUTING.md#rituals) |
 | Agent / AI agent | A coding assistant that reads and edits the repository. It follows [AGENTS.md](AGENTS.md); a person merges its work. | [Working with AI agents](README.md#working-with-ai-agents-) |
+| Agent gate | A Claude Code Stop hook that runs what CI runs when an agent finishes a turn that changed something, hands the failures back to it once, then leaves them to a person. | [The agent gate](README.md#the-agent-gate) |
 
 ## Identifiers
 

@@ -284,7 +284,7 @@ AI coding agents changed the economics of documentation, in both directions:
 | Vocabulary | Infers meanings, inconsistently | Uses the [glossary](GLOSSARY.md), checked by the build |
 | A fact vs a guess | Cannot tell; treats both as truth | Reads the [knowledge state](CONTRIBUTING.md#knowledge-states) of each statement |
 | Changing a design | Does not know why it exists | Runs `make adrs-for` and reads the governing ADRs |
-| Its own mistakes | Nothing catches them | `make check` fails, at the PR, with the decision it would break |
+| Its own mistakes | Nothing catches them | The [agent gate](#the-agent-gate) hands them back before it finishes; CI fails at the PR, with the decision it would break |
 
 > [!TIP]
 > The rule of thumb: **anything you would tell a new teammate on their first day belongs in the
@@ -586,6 +586,7 @@ living-documentation/
 ├── fitness/               ← the checks (livingdoc/), known drift, code repositories
 ├── .github/               ← CI gate, weekly report, issue forms, PR template, CODEOWNERS
 ├── .githooks/             ← pre-commit: make check
+├── .claude/               ← the agent gate: a Claude Code hook that runs what CI runs
 └── example-code/          ← not part of the structure: stand-in code so the checks have code to read
 ```
 
@@ -763,6 +764,24 @@ Claude Code reads `CLAUDE.md`; many other agents read `AGENTS.md`. A symlink giv
 source. On Windows, Git needs `core.symlinks=true` (and Developer Mode) to create symlinks; where
 that is not possible, a `CLAUDE.md` whose only line is `@AGENTS.md` imports the same file.
 
+### The agent gate
+
+CI catches an agent's mistake at the PR. The agent gate catches it one step earlier, before the
+agent says it is done. A Claude Code [Stop hook](https://code.claude.com/docs/en/hooks)
+([.claude/settings.json](.claude/settings.json)) runs
+[living_docs_gate.py](.claude/hooks/living_docs_gate.py) every time the agent finishes a turn
+that left changes behind. The gate runs what CI runs, in the checkout the agent works in:
+
+1. **Everything passes**: the agent stops.
+2. **A step fails**: the gate blocks the stop and hands the agent only the failing lines, such as
+   `✗ FF-CODE-03 … Enforces ADR-0004`. The agent fixes the page or the code, and finishes again.
+3. **It still fails**: the gate lets the agent stop and tells the person. Some failures need
+   someone else's answer, and an agent must never weaken a check or invent a decision to get
+   past one.
+
+The steps are written once, in the gate's `CHECKS`, and a test fails when they differ from the CI
+workflows. Other coding agents have their own hook systems; until you wire one, CI stays their gate.
+
 ### Prompts that work
 
 - *"Record this email from the carrier as a DEC entry. Quote it, preserve it in evidence/sources,
@@ -838,8 +857,10 @@ folder instead ([its own repository, or a `docs/` folder?](#the-repository-struc
 
 1. **Rewrite README.md** as your project's front door: what the system is, a "start here" table
    ("I want to… → read…") and how the documentation stays alive. Link back here for the tutorial.
-2. **Replace the example**: delete `example-code/`, the Acme pages' content and the example
-   checks you do not need (`FF-CON` and `FF-CODE` are examples to adapt to your own contract and code).
+2. **Replace the example**: delete `example-code/` with its stand-in CI
+   ([acme-shop.yml](.github/workflows/acme-shop.yml) and its step in the agent gate's `CHECKS`), the
+   Acme pages' content and the example checks you do not need (`FF-CON` and `FF-CODE` are examples
+   to adapt to your own contract and code).
 3. **Point at your code**: list your repositories in [fitness/repos.json](fitness/repos.json),
    and `THIS_REPO` in [common.py](fitness/livingdoc/common.py).
 4. **Define your IDs**: edit the [Identifiers](GLOSSARY.md#identifiers) table with your requirement
@@ -847,7 +868,9 @@ folder instead ([its own repository, or a `docs/` folder?](#the-repository-struc
 5. **Name the owners**: set `owner` in every page's front matter and in [CODEOWNERS](.github/CODEOWNERS).
 6. **Adapt AGENTS.md** to your sources of truth.
 7. **Turn on the gate**: keep [the CI workflow](.github/workflows/living-docs.yml), run `make hooks`,
-   and protect `main` so `make check` must pass.
+   and protect `main` so `make check` must pass. Keep
+   [.claude/settings.json](.claude/settings.json), so Claude Code runs the
+   [agent gate](#the-agent-gate) too.
 8. **Choose your license**: the copied [LICENSE](LICENSE) is this tutorial's (MIT). Keep it, or
    replace it with your organization's.
 9. **Start recording**: today's open questions, the last month's decisions, and ADR-0001.

@@ -70,6 +70,7 @@ Nobody should read every ADR to learn whether a change breaks one. Three things 
 | `acme-shop:shipments/outbox_worker.py` | [ADR-0004](0004-create-shipments-from-an-outbox.md) |
 | `acme-shop:shipments/parcel_client.py` | [ADR-0004](0004-create-shipments-from-an-outbox.md) |
 | `acme-shop:shipments/tracking_poller.py` | [ADR-0005](0005-receive-tracking-by-webhook.md) |
+| `living-documentation:.claude/hooks` | [ADR-0002](0002-keep-documentation-true-with-fitness-functions.md) |
 | `living-documentation:.github/workflows` | [ADR-0002](0002-keep-documentation-true-with-fitness-functions.md) |
 | `living-documentation:Makefile` | [ADR-0002](0002-keep-documentation-true-with-fitness-functions.md) |
 | `living-documentation:decisions/adr` | [ADR-0001](0001-record-architecture-decisions.md) |

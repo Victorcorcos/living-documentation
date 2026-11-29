@@ -64,3 +64,7 @@ make test    # after changing fitness/livingdoc or .claude/hooks
 
 Also run `git diff --check`, and re-read changed examples for consistency with the pages they
 illustrate.
+
+In Claude Code, the [agent gate](README.md#the-agent-gate) runs what CI runs when you finish a turn
+that changed something. When it blocks, fix the page (or report the code) and finish again; if it
+still fails, stop and say what only a person can decide.

@@ -8,6 +8,7 @@ affects:
   - living-documentation:fitness
   - living-documentation:.github/workflows
   - living-documentation:Makefile
+  - living-documentation:.claude/hooks
 ---
 # ADR-0002: Keep the documentation true with fitness functions, a known-drift registry and generated pages
 
