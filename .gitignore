@@ -9,4 +9,5 @@ __pycache__/
 # Claude Code: share the agent gate, keep everything else under .claude/ personal
 !.claude/
 .claude/*
+!.claude/settings.json
 !.claude/hooks/
