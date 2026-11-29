@@ -87,7 +87,7 @@ defined, and an external link marks IDs that live outside this repository.
 | `FF-DOC-NN` | Fitness function: the pages agree with themselves | [checks_docs.py](fitness/livingdoc/checks_docs.py) | FF-DOC-04 |
 | `FF-CON-NN` | Fitness function: the pages agree with the contract snapshot | [checks_contract.py](fitness/livingdoc/checks_contract.py) | FF-CON-02 |
 | `FF-CODE-NN` | Fitness function: the pages and ADRs agree with the code | [checks_code.py](fitness/livingdoc/checks_code.py) | FF-CODE-03 |
-| `FF-ARCH-NN` | Proposed fitness function for a code repository, not implemented yet | [Candidates](fitness/README.md#architecture-fitness-function-candidates) | FF-ARCH-01 |
+| `FF-ARCH-NN` | Architecture fitness function: a test in a code repository's own CI, `proposed` until it exists | [Architecture fitness functions](fitness/README.md#architecture-fitness-functions) | FF-ARCH-01 |
 | `ADR-NNNN` | Architecture Decision Record, one file each, numbered in decision order | [decisions/adr/](decisions/adr/) | ADR-0004 |
 | `SHOP-NNN` | Ticket in Acme's tracker | [Tracker](https://tracker.example.com/) | SHOP-142 |
 

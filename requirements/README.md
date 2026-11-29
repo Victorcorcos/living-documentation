@@ -22,7 +22,8 @@ review_every_days: 30
   **Observed** in the sandbox on 2026-03-10 ([evidence](../evidence/VALIDATION.md#idempotency-in-the-sandbox-2026-03-10)).
 - <a id="r-shp-03"></a>**R-SHP-03** The carrier is called after the payment commits, never
   inside it: a carrier outage never fails a checkout. **Implemented**
-  ([ADR-0004](../decisions/adr/0004-create-shipments-from-an-outbox.md), guarded by FF-CODE-03).
+  ([ADR-0004](../decisions/adr/0004-create-shipments-from-an-outbox.md), guarded by FF-CODE-03 and
+  FF-ARCH-01).
 - <a id="r-shp-04"></a>**R-SHP-04** A shipment is cancelled only before pickup; after pickup,
   the order follows the return flow. **Confirmed** (DEC-002).
 

@@ -206,5 +206,46 @@ class CodeCheckTest(unittest.TestCase):
         self.assertEqual([f.key for f in result.findings], ['FF-CODE-03:checkout/payment.py:1'])
 
 
+class ArchitectureFitnessTest(unittest.TestCase):
+    PAGE = ('## Architecture fitness functions\n\n'
+            '| ID | Rule | Status | Test | What it checks |\n| --- | --- | --- | --- | --- |\n'
+            '| <a id="ff-arch-01"></a>FF-ARCH-01 | r | implemented | `acme-shop:tests/test_a.py` | x |\n'
+            '| <a id="ff-arch-02"></a>FF-ARCH-02 | r | proposed | — | x |\n')
+
+    def test_the_table_gives_each_status_and_test(self):
+        with patch.object(checks_docs, 'read', return_value=self.PAGE):
+            self.assertEqual(checks_docs.architecture_functions(), {
+                'FF-ARCH-01': {'status': 'implemented', 'test': 'acme-shop:tests/test_a.py'},
+                'FF-ARCH-02': {'status': 'proposed', 'test': None}})
+        with patch.object(checks_docs, 'read', return_value='## Architecture fitness functions\n'), \
+                self.assertRaises(common.PageShapeError):
+            checks_docs.architecture_functions()
+
+    def run_with(self, functions, files):
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            for name, text in files.items():
+                (repo / name).parent.mkdir(parents=True, exist_ok=True)
+                (repo / name).write_text(text)
+            with patch.object(checks_docs, 'architecture_functions', return_value=functions), \
+                    patch.object(common, 'find_repo', return_value=repo):
+                result = report.Report()
+                checks_code.architecture_tests_exist(result)
+        return [f.key for f in result.findings]
+
+    def test_an_implemented_guard_is_a_test_that_names_it(self):
+        functions = {'FF-ARCH-01': {'status': 'implemented', 'test': 'acme-shop:tests/test_a.py'},
+                     'FF-ARCH-02': {'status': 'proposed', 'test': None}}
+        self.assertEqual(self.run_with(functions, {'tests/test_a.py': '"""FF-ARCH-01: x"""'}), [])
+        self.assertEqual(self.run_with(functions, {'tests/test_a.py': '"""no ID"""'}), ['FF-CODE-04:FF-ARCH-01'])
+        self.assertEqual(self.run_with(functions, {}), ['FF-CODE-04:FF-ARCH-01'])
+
+    def test_a_claim_without_a_test_or_with_an_unknown_status_fails(self):
+        functions = {'FF-ARCH-01': {'status': 'implemented', 'test': None},
+                     'FF-ARCH-02': {'status': 'done', 'test': None}}
+        self.assertEqual(self.run_with(functions, {}), ['FF-CODE-04:FF-ARCH-01', 'FF-CODE-04:FF-ARCH-02'])
+
+
 if __name__ == '__main__':
     unittest.main()

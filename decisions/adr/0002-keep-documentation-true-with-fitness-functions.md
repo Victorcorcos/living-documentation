@@ -55,6 +55,7 @@ people can write (answers, reasons, rules) as prose.
 | FF-DOC-06 | implemented: generated pages and blocks are up to date |
 | FF-DOC-08 | implemented: the glossary defines every identifier family and abbreviation |
 | FF-CON-01 | implemented: the committed contract snapshot is the one the contract page describes |
+| FF-CODE-04 | implemented: an architecture guard the pages call implemented is a test in its code repository |
 
 ## Pros and cons of the options
 

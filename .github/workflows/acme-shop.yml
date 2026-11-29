@@ -1,0 +1,25 @@
+# Stand-in for acme-shop's own CI: its tests, including its architecture fitness functions
+# (FF-ARCH). In your project this workflow lives in the code repository; the documentation
+# repository only checks that each implemented FF-ARCH test exists (FF-CODE-04, `make drift`).
+name: acme-shop
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: example-code/acme-shop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m unittest -v

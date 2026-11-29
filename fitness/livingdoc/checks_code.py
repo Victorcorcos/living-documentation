@@ -83,3 +83,40 @@ def shipments_only_from_outbox(report):
             if CREATE_CALL.search(code):
                 report.error('FF-CODE-03', f'{relative}:{number}',
                              f'{APP} {relative}:{number} calls create_shipment outside the outbox worker')
+
+
+ARCH_STATUSES = {'proposed', 'implemented'}
+
+
+@fitness('FF-CODE-04', 'code', 'Every implemented FF-ARCH is a test in its code repository',
+         'No page claims an architecture guard the code does not have: an FF-ARCH marked implemented is '
+         'a test in its code repository that names its ID.')
+def architecture_tests_exist(report):
+    ran = False
+    for identifier, arch in sorted(checks_docs.architecture_functions().items()):
+        if arch['status'] not in ARCH_STATUSES:
+            ran = True
+            report.error('FF-CODE-04', identifier, f"{checks_docs.ARCH_PAGE}: {identifier} has status `{arch['status']}`, "
+                                                   f"not one of {', '.join(sorted(ARCH_STATUSES))}")
+            continue
+        if arch['status'] != 'implemented':
+            continue
+        match = checks_docs.AFFECTS.match(arch['test'] or '')
+        if not match:
+            ran = True
+            report.error('FF-CODE-04', identifier, f'{checks_docs.ARCH_PAGE} marks {identifier} implemented '
+                                                   f'but names no `repository:path` test')
+            continue
+        repo = common.find_repo(match.group(1))
+        if not repo:
+            continue
+        ran = True
+        test = repo / match.group(2)
+        if not test.is_file():
+            report.error('FF-CODE-04', identifier, f"{identifier} is implemented by `{arch['test']}`, which does not "
+                                                   f"exist: restore the test, or mark {identifier} proposed again")
+        elif identifier not in test.read_text(encoding='utf-8'):
+            report.error('FF-CODE-04', identifier, f"`{arch['test']}` does not name {identifier}: name it in the test, "
+                                                   f"so the guard is found from its decision")
+    if not ran:
+        raise SkipCheck('no checkout of a repository with an implemented FF-ARCH test')

@@ -57,9 +57,9 @@ def catalog_table() -> str:
 
 def enforcement_table(from_doc: str) -> str:
     mapping = checks_docs.enforcement_map()
-    candidates = sorted(set(re.findall(r'<a id="ff-arch-(\d{2})"></a>', read('fitness/README.md'))))
+    architecture = checks_docs.architecture_functions()
     lines = ['| Fitness function | Kind | Enforces |', '| --- | --- | --- |']
-    rows = [(fn.id, 'implemented') for fn in ordered()] + [(f'FF-ARCH-{n}', 'proposed') for n in candidates]
+    rows = [(fn.id, 'implemented') for fn in ordered()] + [(i, architecture[i]['status']) for i in sorted(architecture)]
     for check, kind in rows:
         adrs = ', '.join(f"[{_short(adr)}]({_relative(from_doc, adr['path'])})" for adr in mapping.get(check, [])) or '—'
         lines.append(f'| [{check}](#{check.lower()}) | {kind} | {adrs} |')
@@ -67,7 +67,7 @@ def enforcement_table(from_doc: str) -> str:
 
 
 def adr_table(from_doc: str) -> str:
-    implemented = {fn.id for fn in REGISTRY}
+    implemented = {fn.id for fn in REGISTRY} | checks_docs.implemented_arch()
     lines = ['| ADR | Status | Date | Enforced by |', '| --- | --- | --- | --- |']
     for adr in checks_docs.adr_records():
         guards = ', '.join(f'**{g}**' if g in implemented else g for g in adr['guards']) or '—'
@@ -150,7 +150,7 @@ def status_page() -> str:
     out += ['', '## Decisions', '',
             f'{decisions} decisions are recorded in the [decision log](decisions/DECISION_LOG.md). The ADRs, with',
             'the fitness functions that enforce them (bold: implemented; plain: proposed in',
-            '[fitness/README.md](fitness/README.md#architecture-fitness-function-candidates)):', '',
+            '[fitness/README.md](fitness/README.md#architecture-fitness-functions)):', '',
             adr_table('STATUS.md')]
     return '\n'.join(out) + '\n'
 

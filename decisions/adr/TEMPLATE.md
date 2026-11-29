@@ -44,7 +44,7 @@ Chosen option: "{option}", because {justification}.
 
 ### Enforcement
 
-<!-- An accepted ADR names at least one fitness function. A proposed guard is an FF-ARCH-… candidate in fitness/README.md. -->
+<!-- An accepted ADR names at least one fitness function. A guard that is a test in a code repository is an FF-ARCH-… in fitness/README.md. -->
 
 | Fitness function | Status |
 | --- | --- |

@@ -467,13 +467,14 @@ ADR-0004: Create shipments from an outbox, after the payment commits [accepted]
 ## 6. Fitness functions
 
 A **fitness function** is an automated, objective check that a documented characteristic still
-holds (Ford, Parsons and Kua). Here they check three things, on every pull request:
+holds (Ford, Parsons and Kua). Here they check four things, on every pull request:
 
 | Group | Checks that… | Examples |
 | --- | --- | --- |
 | `FF-DOC` | the pages agree with themselves | links resolve, every page has an owner, every cited ID exists |
 | `FF-CON` | the pages agree with the external contract | every route of the API snapshot is documented |
 | `FF-CODE` | the pages agree with the code, and the code keeps its decisions | the status table equals the code; only the outbox calls the carrier |
+| `FF-ARCH` | the code keeps its decisions by what it does: tests in the code repository's own CI | a checkout succeeds while the carrier is down ([FF-ARCH-01](fitness/README.md#ff-arch-01)) |
 
 When a check fails, it says **which decision it protects**:
 
@@ -690,7 +691,7 @@ You do not need everything on day one. Grow it in four levels; each one is usefu
 
 - [ ] ADRs for the architecturally significant decisions, recovered from history first.
 - [ ] Each ADR declares the code it governs (`affects`) and its guards (Enforcement).
-- [ ] Architecture fitness functions in the code repositories' own CI (`FF-ARCH` candidates).
+- [ ] Architecture fitness functions in the code repositories' own CI (`FF-ARCH`, such as [FF-ARCH-01](fitness/README.md#ff-arch-01)).
 - [ ] `make adrs-for` before any design change; supersede, never edit, an accepted ADR.
 
 **Done when** breaking an architecture decision fails the build and names the decision.
@@ -810,6 +811,7 @@ Then break one thing at a time, run the command, read the failure, and undo it (
 | 5 | Delete the `on_hold` line from `status_map.json` | `make drift` | DRIFT-001 is no longer observed | The drift registry must shrink |
 | 6 | Add `"TBD"` to two pages | `make check` | FF-DOC-08: an abbreviation without a definition | The glossary stays complete |
 | 7 | Change a `summary` in a feature page's front matter | `make check` | FF-DOC-06: `STATUS.md` is out of date | Generated pages are never stale |
+| 8 | In `checkout/payment.py`, import `parcel_client` and call the carrier through an alias inside the payment: `ship = parcel_client.create_shipment`, then `ship(...)` | `make drift`, then `cd example-code/acme-shop && python3 -m unittest` | Nothing in `make drift`: FF-CODE-03 reads call sites. FF-ARCH-01 fails in acme-shop's own tests | Check behavior, not only names |
 
 
 # Use it in your project 🚀

@@ -51,6 +51,7 @@ Generated from the registry in the code, so it lists exactly what runs.
 | <a id="ff-code-01"></a>FF-CODE-01 | The tracking-status table equals the code | R-TRK-01: the mapping people and agents read is the mapping the code runs. | every PR (`make drift`) |
 | <a id="ff-code-02"></a>FF-CODE-02 | The code each ADR declares in `affects` exists | When governed code moves or disappears, its ADR follows, so a search by code location keeps finding the decisions that govern it. | every PR (`make drift`) |
 | <a id="ff-code-03"></a>FF-CODE-03 | Only the outbox worker creates shipments | ADR-0004: a carrier outage never fails a checkout, because no code that runs inside a payment calls the carrier. | every PR (`make drift`) |
+| <a id="ff-code-04"></a>FF-CODE-04 | Every implemented FF-ARCH is a test in its code repository | No page claims an architecture guard the code does not have: an FF-ARCH marked implemented is a test in its code repository that names its ID. | every PR (`make drift`) |
 <!-- END GENERATED: catalog -->
 
 ## Kinds of fitness function
@@ -102,15 +103,27 @@ shrink honestly.
 When a check fails, fix the page or the code. **Never weaken the check** to make it pass; if the
 disagreement must stay, register it as known drift.
 
-## Architecture fitness-function candidates
+## Architecture fitness functions
 
-Guards that belong in the code repositories, as their own tests in their own CI. Each names what
-already exists, so an ADR can cite it and a gap can become a ticket.
+Guards that belong in the code repositories, as tests in their own CI: they check a decision by
+what the code does, where the `FF-CODE` checks read what the code says. Each one starts
+`proposed`, so an ADR can cite it and the gap can become a ticket, and becomes `implemented` when
+its test exists. FF-CODE-04 then fails if that test disappears, so no page claims a guard the code
+does not have; whether the test passes is the code repository's own CI's job
+([acme-shop's](../.github/workflows/acme-shop.yml)).
 
-| ID | Rule | Guard that exists | Proposed fitness function |
-| --- | --- | --- | --- |
-| <a id="ff-arch-01"></a>FF-ARCH-01 | R-SHP-03: a carrier outage never fails a checkout | FF-CODE-03 checks the call sites, not the behavior | A test in `acme-shop` that captures a payment while the carrier client raises, and asserts the order is paid and an outbox row exists |
-| <a id="ff-arch-02"></a>FF-ARCH-02 | A webhook whose signature fails verification changes no order | None: webhooks are proposed (ADR-0005) | A test that sends an unsigned and a wrongly signed webhook and asserts both are rejected with no status change |
+| ID | Rule | Status | Test | What it checks |
+| --- | --- | --- | --- | --- |
+| <a id="ff-arch-01"></a>FF-ARCH-01 | R-SHP-03: a carrier outage never fails a checkout | implemented | `acme-shop:tests/test_architecture.py` | A payment captured while the carrier is unreachable still commits: the order is paid, the outbox holds `order_paid`, and the carrier is never called; the outbox worker keeps the event for a retry. FF-CODE-03 reads call sites; this test also catches a call hidden behind an alias |
+| <a id="ff-arch-02"></a>FF-ARCH-02 | A webhook whose signature fails verification changes no order | proposed | — | A test that sends an unsigned and a wrongly signed webhook and asserts both are rejected with no status change. It waits for the receiver: ADR-0005 is proposed, and the signatures depend on Q-004 |
+
+To implement one:
+
+1. Write the test in the code repository, with its ID in the test's name or docstring
+   (`test_ff_arch_01_…`), and run it in that repository's CI.
+2. Set its row to `implemented`, name the test as `repository:path`, and update the Enforcement
+   table of the ADR it guards.
+3. Run `make status`, then `make drift`.
 
 ## Fitness functions and ADRs
 
@@ -137,6 +150,7 @@ check enforces. A failing check prints the same ADRs in its output.
 | [FF-CODE-01](#ff-code-01) | implemented | — |
 | [FF-CODE-02](#ff-code-02) | implemented | — |
 | [FF-CODE-03](#ff-code-03) | implemented | [ADR-0004](../decisions/adr/0004-create-shipments-from-an-outbox.md) |
-| [FF-ARCH-01](#ff-arch-01) | proposed | [ADR-0004](../decisions/adr/0004-create-shipments-from-an-outbox.md) |
+| [FF-CODE-04](#ff-code-04) | implemented | [ADR-0002](../decisions/adr/0002-keep-documentation-true-with-fitness-functions.md) |
+| [FF-ARCH-01](#ff-arch-01) | implemented | [ADR-0004](../decisions/adr/0004-create-shipments-from-an-outbox.md) |
 | [FF-ARCH-02](#ff-arch-02) | proposed | [ADR-0005](../decisions/adr/0005-receive-tracking-by-webhook.md) |
 <!-- END GENERATED: enforcement-map -->

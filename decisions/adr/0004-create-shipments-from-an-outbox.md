@@ -54,7 +54,7 @@ retry safe.
 | Fitness function | Status |
 | --- | --- |
 | FF-CODE-03 | implemented: only the outbox worker calls `create_shipment` |
-| FF-ARCH-01 | proposed: a test in `acme-shop` where checkout succeeds while the carrier is down |
+| FF-ARCH-01 | implemented: `acme-shop:tests/test_architecture.py` captures a payment while the carrier is down |
 
 ## Pros and cons of the options
 

@@ -14,6 +14,11 @@ instead.
 | [shipments/outbox_worker.py](shipments/outbox_worker.py) | FF-CODE-03: the only caller of `create_shipment` |
 | [checkout/payment.py](checkout/payment.py) | FF-CODE-03: never calls the carrier, it only writes to the outbox |
 | Every file named in an ADR's `affects` | FF-CODE-02: it still exists |
+| [tests/test_architecture.py](tests/test_architecture.py) | FF-CODE-04: it exists and names FF-ARCH-01 |
+
+The tests are acme-shop's own: its architecture fitness functions, which check a decision by
+what the code does. Its CI runs them ([workflow](../../.github/workflows/acme-shop.yml)); here, run
+`python3 -m unittest` in this folder.
 
 Try breaking one of them and run `make drift`: the [exercises](../../README.md#try-it-break-it-on-purpose-)
 show what each failure teaches.

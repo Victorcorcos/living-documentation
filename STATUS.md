@@ -5,7 +5,7 @@
 The living dashboard of this repository. Every row comes from the page it summarizes:
 change the page, then run `make status`.
 
-**3** open questions · **1** known drift · **4** recorded decisions · **5** ADRs · **15** fitness functions
+**3** open questions · **1** known drift · **4** recorded decisions · **5** ADRs · **16** fitness functions
 
 ## Features
 
@@ -54,12 +54,12 @@ the question that resolves it ([registry](fitness/known_drift.json)).
 
 4 decisions are recorded in the [decision log](decisions/DECISION_LOG.md). The ADRs, with
 the fitness functions that enforce them (bold: implemented; plain: proposed in
-[fitness/README.md](fitness/README.md#architecture-fitness-function-candidates)):
+[fitness/README.md](fitness/README.md#architecture-fitness-functions)):
 
 | ADR | Status | Date | Enforced by |
 | --- | --- | --- | --- |
 | [ADR-0001: Record architecture decisions as ADRs next to the rules they explain](decisions/adr/0001-record-architecture-decisions.md) | `accepted` | 2026-01-12 | **FF-DOC-02**, **FF-DOC-04**, **FF-DOC-06**, **FF-DOC-09** |
-| [ADR-0002: Keep the documentation true with fitness functions, a known-drift registry and generated pages](decisions/adr/0002-keep-documentation-true-with-fitness-functions.md) | `accepted` | 2026-01-12 | **FF-CON-01**, **FF-DOC-01**, **FF-DOC-05**, **FF-DOC-06**, **FF-DOC-08** |
+| [ADR-0002: Keep the documentation true with fitness functions, a known-drift registry and generated pages](decisions/adr/0002-keep-documentation-true-with-fitness-functions.md) | `accepted` | 2026-01-12 | **FF-CODE-04**, **FF-CON-01**, **FF-DOC-01**, **FF-DOC-05**, **FF-DOC-06**, **FF-DOC-08** |
 | [ADR-0003: Create the carrier shipment inside the checkout request](decisions/adr/0003-create-shipments-inside-checkout.md) | `superseded` | 2026-01-20 | — |
-| [ADR-0004: Create shipments from an outbox, after the payment commits](decisions/adr/0004-create-shipments-from-an-outbox.md) | `accepted` | 2026-03-05 | FF-ARCH-01, **FF-CODE-03** |
+| [ADR-0004: Create shipments from an outbox, after the payment commits](decisions/adr/0004-create-shipments-from-an-outbox.md) | `accepted` | 2026-03-05 | **FF-ARCH-01**, **FF-CODE-03** |
 | [ADR-0005: Receive tracking statuses by webhook instead of polling](decisions/adr/0005-receive-tracking-by-webhook.md) | `proposed` | 2026-11-20 | FF-ARCH-02 |

@@ -431,6 +431,35 @@ def adr_records() -> list[dict]:
     return records
 
 
+ARCH_PAGE = 'fitness/README.md'
+ARCH_SECTION = 'Architecture fitness functions'
+ARCH_ID = re.compile(r'\bFF-ARCH-\d{2}\b')
+
+
+def architecture_functions() -> dict[str, dict]:
+    """FF-ARCH-… → its status (`proposed` or `implemented`) and the test in a code repository
+    that runs it (`repository:path`, or None), read from the table in fitness/README.md."""
+    result, found = {}, False
+    for table in common.tables(common.section(read(ARCH_PAGE), ARCH_SECTION)):
+        header = [common.plain(cell).lower() for cell in table[0]]
+        if not {'id', 'status', 'test'} <= set(header):
+            continue
+        found = True
+        for row in table[1:]:
+            identifier = ARCH_ID.search(row[header.index('id')])
+            if identifier:
+                tests = common.code_tokens(row[header.index('test')])
+                result[identifier.group(0)] = {'status': common.plain(row[header.index('status')]).lower(),
+                                               'test': tests[0] if tests else None}
+    if not found:
+        raise PageShapeError(f'{ARCH_PAGE}: an "{ARCH_SECTION}" table with ID, Status and Test columns')
+    return result
+
+
+def implemented_arch() -> set[str]:
+    return {identifier for identifier, arch in architecture_functions().items() if arch['status'] == 'implemented'}
+
+
 def enforcement_map(records: list[dict] | None = None) -> dict[str, list[dict]]:
     """FF-… → the current (accepted or proposed) ADRs whose Enforcement table names it."""
     result: dict[str, list[dict]] = {}
@@ -507,7 +536,7 @@ def adrs_enforced(report):
             if not adr['guards']:
                 report.error('FF-DOC-09', f'{doc}:guards',
                              f'{doc} is accepted but its Enforcement section names no fitness function')
-            elif not any(not guard.startswith('FF-ARCH-') for guard in adr['guards']):
+            elif all(guard.startswith('FF-ARCH-') and guard not in implemented_arch() for guard in adr['guards']):
                 report.info('FF-DOC-09', f'{doc}:proposed-only', f'{doc} is guarded only by proposed FF-ARCH checks')
         successor = re.search(r'Superseded by:\s*ADR-(\d{4})', adr['body'])
         if adr['status'] == 'superseded' and not successor:

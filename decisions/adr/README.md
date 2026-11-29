@@ -45,9 +45,9 @@ The generated index of every ADR: what the literature calls the architectural de
 | ADR | Status | Date | Enforced by |
 | --- | --- | --- | --- |
 | [ADR-0001: Record architecture decisions as ADRs next to the rules they explain](0001-record-architecture-decisions.md) | `accepted` | 2026-01-12 | **FF-DOC-02**, **FF-DOC-04**, **FF-DOC-06**, **FF-DOC-09** |
-| [ADR-0002: Keep the documentation true with fitness functions, a known-drift registry and generated pages](0002-keep-documentation-true-with-fitness-functions.md) | `accepted` | 2026-01-12 | **FF-CON-01**, **FF-DOC-01**, **FF-DOC-05**, **FF-DOC-06**, **FF-DOC-08** |
+| [ADR-0002: Keep the documentation true with fitness functions, a known-drift registry and generated pages](0002-keep-documentation-true-with-fitness-functions.md) | `accepted` | 2026-01-12 | **FF-CODE-04**, **FF-CON-01**, **FF-DOC-01**, **FF-DOC-05**, **FF-DOC-06**, **FF-DOC-08** |
 | [ADR-0003: Create the carrier shipment inside the checkout request](0003-create-shipments-inside-checkout.md) | `superseded` | 2026-01-20 | — |
-| [ADR-0004: Create shipments from an outbox, after the payment commits](0004-create-shipments-from-an-outbox.md) | `accepted` | 2026-03-05 | FF-ARCH-01, **FF-CODE-03** |
+| [ADR-0004: Create shipments from an outbox, after the payment commits](0004-create-shipments-from-an-outbox.md) | `accepted` | 2026-03-05 | **FF-ARCH-01**, **FF-CODE-03** |
 | [ADR-0005: Receive tracking statuses by webhook instead of polling](0005-receive-tracking-by-webhook.md) | `proposed` | 2026-11-20 | FF-ARCH-02 |
 <!-- END GENERATED: adr-index -->
 
@@ -125,7 +125,7 @@ flowchart LR
    checks both links.
 4. **Move the guards in the same PR.** A fitness function that enforced the old decision now
    fails the new design. Change or retire it, and name the new guards in the new ADR.
-5. **Update what cites the decision** (requirements, candidates, `affects`), then run
-   `make status`.
+5. **Update what cites the decision** (requirements, architecture fitness functions,
+   `affects`), then run `make status`.
 
 A decision dropped without a replacement becomes `deprecated`, with the reason in its context.
